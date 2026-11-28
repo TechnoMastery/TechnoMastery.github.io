@@ -26,6 +26,7 @@
         <li><a href="#commandcrafter">CommandCrafter</a></li>
         <li><a href="#betterosc">BetterOrbitalStrikeCannon</a></li>
     </ul>
+    <hr>
     <h2 id="itemtanks">ItemTanks</h2>
     <p>
         ItemTanks is a <strong>server-side mod</strong> that allows you to store <strong>huge amount of items</strong> within a single one.
@@ -41,15 +42,64 @@
     <br>
     <button disabled id="itemtanks-modrinth" class="buttons button-green tooltip">Modrinth <span class="tooltiped">Not reviewed yet</span></button>
     <h3>Documentation</h3>
-    <p>How to use this mod ? Get to know it there !</p>
+    <p>
+        Before you read the command's documentation, there is a thing you should know.
+        Like the <i>BetterOSC</i>'s rods, the tanks works with a <strong>UUID</strong>.
+        What it means is that the actual item <i>stores nothing else than an ID</i> : the actual item and amount
+        is stored directly in the world's files.
+        It has for effect to <strong>make any dupe attempts pointless</strong> : you'll just get two tanks communicating with each other ;
+        and you will be able to tp items between the two, not to withdraw both tanks.
+    </p>
     <h4>Creating a tank</h4>
     <p>
         You first need to hold the item you want to tank up, then execute the following command :
         <code class="full-line">/tank create [maxAmount]</code>
         The <code>maxAmount</code> argument defines how much item can be put in the tank at the maximum.
-        If not enough item is available, it put the maximum it can.
+        If not enough items are available, it puts the maximum it can.
         If it is not given, it puts all the items it can.
     </p>
+    <h4>Adding items</h4>
+    <p>
+        To add items to a tank, you first need to hold it. Then, you can run one of the following commands :
+        <code class="full-line">/tank add all<br>/tank add &lt;amount&gt;</code>
+        The first one adds the all the available and compilent items to the tank, the second one adds <code>amount</code> to the tank.
+        Again, if not enough items are available, it puts all the items it can.
+    </p>
+    <h4>Pulling items out</h4>
+    <p>
+        Removing items is very similar to adding ones. You can use :
+        <code class="full-line">/tank withdraw all<br>/tank withdraw &lt;amount&gt;</code>
+        The <code>all</code> and <code>amount</code> argument has the same properties as for adding items.
+    </p>
+    <h4>Other useful commands</h4>
+    <p>
+        You can use <code>/tank details</code> to get the stored item sent in the chat as a hoverable, so you can get advanced specs.
+        You can use <code>/tank updateDisplay</code> which will reload from the tank's list the item and the amount stored.
+        <span class="red-info">
+            If you <strong>get an error</strong> while running this second command, is means the tank's data <strong>doesn't exist anymore</strong>.
+            The data could have been <i>deleted manually</i>,
+            someone could have <i>duped the tank and emptied it</i> or the admin <i>gave it to themselves and emptied it</i>.
+        </span>
+    </p>
+    <h4>Command's aliases</h4>
+    <p>Here are all the aliases for the commands :</p>
+    <ul>
+        <li><code>/t</code> refers to <code>/tank</code>, so you can complete the rest of the command</li>
+        <li><code>/tc</code> directly does <code>/tank create</code>. You can run it like this or add the <code>amount</code> argument.</li>
+        <li><code>/ta</code> runs <code>/tank add</code>. Arguments supported.</li>
+        <li><code>/tw</code> runs <code>/tank withdraw</code>. Arguments supported.</li>
+    </ul>
+    <h4>Admin's commands</h4>
+    <p>
+        Admins have access to the <code>/tank admin</code> command and it's arguments.
+        It is actually only used for :
+        <code class="full-line">/tank admin adminGiveTank &lt;tankUUID&gt;</code>
+        The <code>tankUUID</code> argument supports auto-complete : you can just choose one of the UUID and get a copy of the tank.
+        <span class="orange-info">
+            As mentioned earlier, this will give you a <strong>duped</strong> tank and the two will be communicating.
+        </span>
+    </p>
+    <!-- <hr> -->
 </main>
 <footer>
     <p>&copy; TechnoMastery - Minecraft modding community</p>
