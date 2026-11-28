@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../../css/global.css">
+    <link rel="stylesheet" href="../../css/buttons.css">
+    <title>Minecraft Mods</title>
+</head>
+<body>
+<header>
+    <h1>Minecraft mods</h1>
+    <nav>
+        <a href="../../../TechnoMastery.github.io"><button class="buttons button-blue">Home</button></a>
+        <a href="../links"><button class="buttons button-blue">Links</button></a>
+    </nav>
+</header>
+<main>
+    <h2>Welcome !</h2>
+    <p>
+        In this page you will be able to get the links and source code from my Minecraft mods.<br>
+        Please see down there the list of them :
+    </p>
+    <ul>
+        <li><a href="#itemtanks">ItemTanks</a></li>
+        <li><a href="#commandcrafter">CommandCrafter</a></li>
+        <li><a href="#betterosc">BetterOrbitalStrikeCannon</a></li>
+    </ul>
+    <h2 id="itemtanks">ItemTanks</h2>
+    <p>
+        ItemTanks is a <strong>server-side mod</strong> that allows you to store <strong>huge amount of items</strong> within a single one.
+        It is used with commands.
+    </p>
+    <p>
+        The source code is available on GitHub, please see <a
+            href="https://gist.github.com/Minheur2000/d8b898381a478af6d9c97aeafd39b21f">this Gist</a>
+        to get all the repositories links to all versions and modloaders.
+    </p>
+    <h3>Downloads</h3>
+    <button id="itemtanks-curseforge" class="buttons button-orange">Curseforge</button>
+    <br>
+    <button disabled id="itemtanks-modrinth" class="buttons button-green tooltip">Modrinth <span class="tooltiped">Not reviewed yet</span></button>
+    <h3>Documentation</h3>
+    <p>How to use this mod ? Get to know it there !</p>
+    <h4>Creating a tank</h4>
+    <p>
+        You first need to hold the item you want to tank up, then execute the following command :
+        <code class="full-line">/tank create [maxAmount]</code>
+        The <code>maxAmount</code> argument defines how much item can be put in the tank at the maximum.
+        If not enough item is available, it put the maximum it can.
+        If it is not given, it puts all the items it can.
+    </p>
+</main>
+<footer>
+    <p>&copy; TechnoMastery - Minecraft modding community</p>
+</footer>
+<script src="../../scripts/mcmods.js"></script>
+</body>
+</html>
