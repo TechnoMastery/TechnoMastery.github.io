@@ -100,7 +100,237 @@
             As mentioned earlier, this will give you a <strong>duped</strong> tank and the two will be communicating.
         </span>
     </p>
-    <!-- <hr> -->
+    <hr>
+    <!-- COMMAND CRAFTER SECTION -->
+    <h2 id="commandcrafter">Command Crafter</h2>
+    <p><span class="green-info">The mod is also known as <i>CraftByCommands</i>.</span></p>
+    <p>
+        Command Crafter is a powerful server-side mod.
+        It allows server admins to <a class="tooltip">add <strong>custom recipes </strong><span class="tooltiped">considering they want it to work with commands</span></a> to their servers.
+    </p>
+    <p>
+        What makes it so powerful is the fact that: it is <strong>compatible with <a href="#itemtanks">ItemTanks</a></strong> by being able to pull from tanks,
+        that it <strong>can take huge amounts of items</strong> and, most importantly, it features a <strong>mod interface</strong> allowing to add
+        <a class="tooltip"><strong>custom item builders</strong> <span class="tooltiped">see the <strong>documentation for modders</strong> section for how to do it</span></a>.
+    </p>
+    <h3>Downloads</h3>
+    <button id="commandcrafter-curseforge" class="buttons button-orange">Curseforge</button><br>
+    <button disabled id="commandcrafter-modrinth" class="buttons button-green tooltip">Modrinth <span class="tooltiped">Not reviewed yet</span></button>
+    <br><button disabled id="commandcrafter-gist" class="buttons button-darkslategray">Gist (source code)</button>
+    <h3>Documentation</h3>
+    <p>We have two main commands in the mods.</p>
+    <h4>Check a recipe</h4>
+    <p>
+        To see a recipe's required resources, you can do one of :
+        <code class="full-line">/seeRecipe &lt;recipe&gt;<br>/resourcesFor &lt;recipe&gt;<br>/sr &lt;recipe&gt;</code>
+        The <code>recipe</code> argument will be suggested with all recipes available.
+        It will then send you all items and quantities you need to craft the item, plus the result and the amount given.
+        <span class="green-info">All items are sent as hoverable, so you can directly check enchants, durability, or other if specified.</span>
+        <span class="orange-info">Due to how admins can set <strong>required</strong> or <strong>forbidden</strong> attributes on ingredients, you could give a damaged item where it displayed an intact one for instance.</span>
+    </p>
+    <h4>Craft an item</h4>
+    <p>
+        Similar to checking resources, you have multiple options :
+        <code class="full-line">/craft &lt;recipe&gt;<br>/c &lt;recipe&gt;</code>
+        The <code>recipe</code> argument will be suggested.
+        You will then be withdrawn from your items, and the result items will be given to you.
+        If you don't have enough resources, it will just say it and tell you to check the recipe.
+    </p>
+    <h3>Documentation for server owners</h3>
+    <p>
+        Admins don't have access to specific commands or other things. Everything goes through the config files:
+        The mod will try to load every file corresponding to <code>serverRoot/config/commandcrafter/recipes/*.json</code> as a recipe.
+        Here is how to create recipe files :
+    </p>
+    <ol>
+        <li>Define an <code>id</code> : this is what users will type to craft your recipe. It should be
+            <strong>unique</strong>.</li>
+        <li>
+            Define a <code>result</code>. There are two types of results, characterized by the <code>id</code> property:
+            <ul>
+                <li>
+                    ones with <code>custom:builder</code> :
+                    It uses custom builders defined by other mods (detailed later).
+                    What you need to know is that when using it, you only defined <code>id</code> and <code>extra</code>.
+                    This last one is an entire JSON object, passed directly to the custom builder.
+                </li>
+                <li>
+                    ones with <code>namespace:item</code> :
+                    It is detected by the <code>id</code> <strong>not</strong> being <code>custom</code>.
+                    It is then unboxed directly into an <code>ItemStack</code>, using <code>ItemStack.CODEC</code>.
+                    For more intel on how to use it, please refer to the <a class="tooltip">corresponding documentation <span class="tooltiped">It can depend on your modloader</span></a>.
+                </li>
+            </ul>
+        </li>
+        <li>
+            Define the array <code>ingredients</code> : everything you need to craft the item.
+            This is the same as the result, but there <strong>is no <code>custom</code></strong>.
+            The item itself will be unboxed with <code>ItemTanks.CODEC</code>.
+        </li>
+        <li>
+            Finally, you can define <strong>matching rules</strong> on ingredients.
+            To proceed, just add a <code>match</code> object the object of the ingredient you wish to control.
+            The object itself can define two arrays :
+            <ul>
+                <li><code>forbidden</code> is which item properties the ingredient candidate <strong>can't have</strong> to be eligible</li>
+                <li><code>required</code> is which item properties the ingredient candidate <strong>must have</strong> to be eligible</li>
+            </ul>
+        </li>
+    </ol>
+    <p>
+        Here are some examples (annotated):
+    <code class="full-line">{
+    "id": "normal:milk_bucket", // 1
+    "result": { // 2
+        "id": "minecraft:bucket", // "normal" item
+        "count": 1 // inserted directly into the ItemStack
+    },
+    "ingredients": [ // 3
+        {
+            "id": "minecraft:milk_bucket",
+            "count": 1
+        }
+    ]
+}</code>
+        Same example, but this time we give more complexe data to the <code>ItemStack</code> :
+        <code class="full-line">{
+    "id": "normal:milk_bucket", // 1
+    "result": { // 2
+        "id": "minecraft:milk_bucket",
+        "count": 1,
+        "components": {
+            "minecraft:custom_name": {
+                "text": "",
+                "extra": [
+                    {
+                        "text": "M",
+                        "color": "#424242",
+                        "italic": false
+                    },
+                    {
+                        "text": "i",
+                        "color": "#818181",
+                        "italic": false
+                    },
+                    {
+                        "text": "l",
+                        "color": "#C0C0C0",
+                        "italic": false
+                    },
+                    {
+                        "text": "k",
+                        "color": "white",
+                        "italic": false
+                    }
+                ]
+            }
+        }
+    },
+    "ingredients": [ // 3
+        {
+            "id": "minecraft:milk_bucket",
+            "count": 1
+        }
+    ]
+}</code>
+        Finally, here is an example with both <code>custom</code> namespace and a <code>match</code> clause:
+        <code class="full-line">{
+    "id": "osc:fixed_stab", // 1
+    "result": { // 2
+        "id": "custom:stab_fixed",
+        "extra": {}
+    },
+    "ingredients": [ // 3
+        {
+            "id": "minecraft:tnt",
+            "count": 500
+        },
+        {
+            "id": "minecraft:fishing_rod",
+            "match": { // 4
+                "forbidden": [
+                    "components.minecraft:custom_data.oc_type"
+                ]
+            }
+        }
+    ]
+}</code>
+    </p>
+    <h3>Documentation for modders</h3>
+    <p>
+        Time to speak about how to create a builder for this <code>custom</code> id.
+        You will also learn how to define recipes that will automatically copy themselves the first time your mod is loaded.
+        <span class="green-info">In this section, all imports in Java code comes either from java itself, from the Fabric mappings, or from CommandCrafter itself.</span>
+    </p>
+    <h4>The custom builder</h4>
+    <p>
+        The <code>custom:id</code> means the mod will look for a custom builder called <code>id</code> within all builders registered.
+        It will pass them to <strong>all builders registered</strong>, in order of registration, and take the first one that returns a
+        <strong>non-null value</strong>. So, if your builder gets passed an <strong>unknown id</strong>, it should return <code>null</code>.
+        <span class="green-info">You should only create and register one builder. The mod will pass it the id, and within your builder you can do
+        something like a <code>switch (id)</code> to return the correct built item.</span>
+        Your method should be defined as so :
+        <code class="full-line">public static ItemStack myBuilder(Recipe.ResultContainer resultContainer, ServerPlayerEntity crafter) {
+    // your code...
+    return null; // this tells the mod we don't know this id
+}</code>
+        To actually register the function to the mod, do :
+        <code class="full-line">Registry.registerExecutor("yourmod", YourMod::myBuilder);</code>
+    </p>
+    <p>
+        Using the <code>Recipe.ResultContainer</code>, you will have access to <code>resultContainer.getId();</code>,
+        and most important <code>resultContainer.getExtra();</code> : the raw <code>JsonObejct</code> extracted from the recipe file.
+        You are free to manipulate this one as you want to get your datas out.
+    </p>
+    <h4>Automatic default recipes</h4>
+    <p>
+        For this one, you will first need to create your own sub-folder in the recipe folder.
+        <code class="full-line">Path RECIPE_FOLDER =  DefaultRecipesHandler.RECIPE_FOLDER.resolve("mymod");</code>
+        Then, list all names of the files you want to copy in a <code>List&lt;String&gt;</code>.
+        In our example, they'll be stored in <code>[resouceRoot]/files/recipes/</code>
+        (in IntelliJ IDEA, the <code>resources</code> folder next to <code>java</code> is the resource root).
+        You will be able to change this value.
+    </p>
+    <p>
+        When you want to copy, start by checking if <code>RECIPE_FOLDER</code> exists : if so, <code>return;</code> (you don't want to re-write the recipes).
+        Otherwise :
+    </p>
+    <ol>
+        <li>Create <code>RECIPE_FOLDER</code></li>
+        <li>Enter a <code>try</code></li>
+        <li>
+            Loop in your recipes with <code>DEFAULT_RECIPES.forEach(fileName -> {});</code> (<code>DEFAULT_RECIPE</code> is your list from earlier):
+            <ol>
+                <li>
+                    Resolve the final path:
+                    <code class="full-line">Path ouptut = RECIPE_FOLDER.resolve(fileName);</code>
+                </li>
+                <li>
+                    In another <code>try</code>, create the parent folder of <code>output</code>.
+                    Then, <code>catch (IOException)</code>, log it and <code>return;</code> :
+                    catching this separate from the rest is important because it disables us from copying the actual files.
+                </li>
+                <li>
+                    Using yet another try:
+                    <code class="full-line">try (InputStream source = ModRecipeHandler.class.getClassLoader().getResourceAsStream("files/recipes/" + fileName)) {}</code>
+                    Here you can change <code>files/recipes/</code> to anything you want in your resource root.
+                </li>
+                <li>
+                    In the previously-made <code>try</code>, check if the file exists,
+                    then copy it using :
+                    <code class="full-line">Files.copy(source, output);</code>
+                    We are going to <code>catch (IOException e)</code> this try, not because it stops us but because it improves logging:
+                    you know for sure it happened either while getting your resource or copying your file.
+                </li>
+            </ol>
+        </li>
+        <li>Close your very first <code>try</code> and catch any <code>IOException</code>.</li>
+    </ol>
+    <p>
+        If you'd like a real exemple, you can check out <a
+            href="https://github.com/TechnoMastery/BetterOrbitalStrikeCannon/blob/master/src/main/java/net/minheur/betterosc/plugin/DefaultRecipesHandler.java">this class</a>
+        from the BetterOSC mod. <i>It was the template I used while creating this guide.</i>
+    </p>
 </main>
 <footer>
     <p>&copy; TechnoMastery - Minecraft modding community</p>
