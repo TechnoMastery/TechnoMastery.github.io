@@ -170,6 +170,32 @@ p, figcaption {
     color: var(--text-muted);
 }
 
+code {
+    padding: 0.12em 0.35em;
+    color: #7c2d12;
+    background: rgba(217, 119, 6, 0.12);
+    border: 1px solid rgba(217, 119, 6, 0.24);
+    border-radius: 4px;
+    font-family: Consolas, Monaco, "Courier New", monospace;
+    font-size: 0.92em;
+}
+
+code.full-line {
+    display: block;
+    margin: 1em 0;
+    padding: 14px 16px;
+    color: #e6f4f1;
+    background: #12333c;
+    border: 1px solid var(--primary);
+    border-left: 5px solid var(--accent);
+    border-radius: var(--radius);
+    box-shadow: 0 8px 20px rgba(28, 45, 61, 0.14);
+    font-size: 0.95em;
+    line-height: 1.5;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
 figcaption {
     text-align: center;
 }
