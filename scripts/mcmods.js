@@ -11,15 +11,15 @@ document.addEventListener('DOMContentLoaded', () => {
     // ItemTanks
     reg("itemtanks-curseforge", "https://www.curseforge.com/minecraft/mc-mods/itemtanks");
     reg("itemtanks-modrinth", "https://modrinth.com/mod/itemtanks");
-    reg("itemtanks-gist", "https://gist.github.com/Minheur2000/d8b898381a478af6d9c97aeafd39b21f");
+    reg("itemtanks-gist", "https://gist.github.com/Minheur2000/d8b898381a478af6d9c97aeafd39b21f#file-itemtanks-md");
 
     // command crafter
     reg("commandcrafter-curseforge", "https://www.curseforge.com/minecraft/mc-mods/craftbycommands");
     reg("commandcrafter-modrinth", " https://modrinth.com/mod/craftbycommands");
-    // todo: gist
+    reg("commandcrafter-gist", "https://gist.github.com/Minheur2000/d8b898381a478af6d9c97aeafd39b21f#file-commandcrafter-md");
 
     // better osc
     reg("betterosc-curseforge", "https://www.curseforge.com/minecraft/mc-mods/betterorbitalstrikecannon");
     // todo: publish on modrinth
-    // todo: gist
+    reg("betterosc-gist", "https://gist.github.com/Minheur2000/d8b898381a478af6d9c97aeafd39b21f#file-betterosc-md");
 });
