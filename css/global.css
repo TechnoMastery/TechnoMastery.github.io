@@ -6,8 +6,8 @@
     --text: #17212b;
     --text-muted: #5b6875;
     --line: #dce5ec;
-    --primary: #116a7b;
-    --primary-dark: #0b4d5a;
+    --primary: #7B1111;
+    --primary-dark: #5A0B0B;
     --accent: #d97706;
     --success: #1f7a4d;
     --danger: #b42318;
@@ -186,7 +186,7 @@ code.full-line {
     padding: 14px 16px;
     color: #e6f4f1;
     background: #12333c;
-    border: 1px solid var(--primary);
+    border: 1px solid #116a7b;
     border-left: 5px solid var(--accent);
     border-radius: var(--radius);
     box-shadow: 0 8px 20px rgba(28, 45, 61, 0.14);
