@@ -402,6 +402,116 @@
     <button id="manhunthelper-curseforge" class="buttons button-orange">Curseforge</button><br>
     <button disabled id="manhunthelper-modrinth" class="buttons button-green tooltip">Modrinth <span class="tooltiped">Not reviewed yet</span></button>
     <br><button id="manhunthelper-gist" class="buttons button-darkslategray">Gist</button>
+    <h3>Documentation for players</h3>
+    <p>
+        When you join a server as a player, you will first be glanced with these information :
+    </p>
+    <ul>
+        <li>Who is the host (if applicable)</li>
+        <li>The game's state (waiting, running or finished)</li>
+    </ul>
+    <p>
+        If the game is already running, you will automatically be a spectator.
+        Else, you will be in the authorized space.
+    </p>
+    <h4>Preparation</h4>
+    <p>
+        When you join a game you will play, there is a few things you can do.
+        If the host allowed it, you can choose your team :
+        <code class="full-line">/mh team &lt;hunter|runner|spectator&gt;</code>
+        <i class="green-info">At any moment, the tab tells you the teams</i>
+        Then, you just have to wait for your host to start the game !
+    </p>
+    <h4>The game</h4>
+    <p>
+        Once started, the <strong>headstart</strong> plays: if activated, the runners have x many seconds to run from the spawn.
+        Once the timer has ended, the hunters are freed.
+    </p>
+    <p>
+        Runners only have <strong>one life each</strong>.
+        The hunters have how many lives they want. They will respawn at their spawn point or the world spawn if none.
+    </p>
+    <p>
+        The game finishes and everybody gets TPed to world spawn once a team wins.
+    </p>
+    <h4>Win conditions</h4>
+    <p>
+        The <strong>runners</strong> win by killing the Ender Dragon.
+        <span class="red-info"><strong>Warning</strong>: the win condition is filled if <strong>anyone</strong> gets the <i>free the end</i> achievement.</span>
+    </p>
+    <p>
+        The <strong>hunters</strong> win once no runners are left alive.
+        <span class="red-info">Any death counts : killed by a player or <strong>by the environment</strong>.</span>
+    </p>
+    <h4>About the chat</h4>
+    <p>
+        Your host can allow you to message (<code>/w</code>) everyone, only your team or no one.
+        <i class="orange-info">The <code>/me</code> command is removed.</i>
+    </p>
+    <p>
+        Another big feature is the team chat. As a player you have access to the following command:
+        <code class="full-line">/mh teamChat [mode]</code>
+        Once activated, speaking in the general chat will send your message as a team message.
+        <i>Not mentioning a mode will give you your actual mode.</i>
+        <i>You will have to reconfigure this on every new game.</i>
+        <strong>But</strong>, it depends on what the host configured:
+        it could be forbidden (you will only speak in the global chat), allowed (configure it with the command) or
+        forced.
+        <span class="green-info">When you did not turn on the config, you can still team msg with <code>/teammsg</code> or <code>/tm</code>.</span>
+        <span class="red-info">When the team chat is forbidden, the <code>/tm</code> command won't work.</span>
+    </p>
+    <h3>Documentation for hosts</h3>
+    <p>
+        The server's admins might have given you the <strong>host</strong> permission. How do you know ?
+        There are two ways. When you log in and the game has not been <strong>claimed</strong> yet, it will tell you
+        <code>Hello host &lt;YourName&gt; !</code>. Or, if you have access to the <code>/mh host</code> command, you are a host too.
+    </p>
+    <h4>Setup</h4>
+    <p>
+        As the login message will tell you, you will be able the <strong>claim</strong> the game if no other hosts have done so.
+        It is as easy as to type in chat :
+        <code class="full-line">/mh host claim</code>
+        <span class="red-info">Your current position when you type the command will be used as the world spawn. Make sure it is on solid ground.</span>
+        All players are then in adventure, and only you are in creative mode.
+    </p>
+    <p>
+        Time to config your game ! The first thing you'll want to do is the <strong>teams</strong>. Two options here :
+        let players choose their teams (<code>/mh team</code>), or force them. To config this, you can use:
+        <code class="full-line">/mh host config allowChooseTeam &lt;true|false&gt;</code>
+        Then, to manually assign a team (also works when choose teams is available, if a player can't do it alone):
+        <code class="full-line">/mh host team &lt;player&gt; &lt;team&gt;</code>
+        <i class="green-info">
+            <strong>Tip</strong>: let the players choose their teams, then disable the config and finish manually !
+            It usually means a faster and more efficient way than to wait for all players to stop trolling.
+        </i>
+    </p>
+    <p>
+        The second config you'll need to know is the <strong>headstart</strong>:
+        <code class="full-line">/mh host config headstart &lt;seconds&gt;</code>
+        Giving it a value of <code>0</code> disables it ; the mod handles it correctly.
+    </p>
+    <p>
+        Finally, <strong>chat settings</strong> :
+        Direct message (<code>/w</code>) can be set to <code>forbidden</code>, <code>team</code> or <code>everyone</code>.
+        You can configure direct messages for players and spectators (scope).
+        Team chat can be set to <code>forbidden</code>, <code>allowed</code> or <code>forced</code>.
+        <code class="full-line">/mh host config directMessageMode &lt;scope&gt; &lt;mode&gt;<br>/mh host config teamChatMode &lt;mode&gt;</code>
+    </p>
+    <h4>Running the game</h4>
+    <p>
+        Once you have configured everything, you can prepare the game.
+        <code class="full-line">/mh host prepare</code>
+        It will TP everyone to the location you <i>claimed</i> the game, in spectator. Worldborder will extend.
+    </p>
+    <p>
+        <strong>Cancelling your host</strong>: the last time you can cancel your host is after your prepared the game.
+        Once started, you won't be able to cancel it.
+        <code class="full-line">/mh host cancel</code>
+    </p>
+    <h3>Documentation for admins</h3>
+    <p>
+        Admins have very few dedicated commands.
+    </p>
 </main>
 <footer>
     <p>&copy; TechnoMastery - Minecraft modding community</p>
