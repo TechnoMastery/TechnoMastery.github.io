@@ -167,6 +167,9 @@ h3 {
 p, figcaption {
     max-width: 760px;
     margin: 0 auto 14px;
+}
+
+p, figcaption, main li {
     color: var(--text-muted);
 }
 
