@@ -22,4 +22,9 @@ document.addEventListener('DOMContentLoaded', () => {
     reg("betterosc-curseforge", "https://www.curseforge.com/minecraft/mc-mods/betterorbitalstrikecannon");
     // todo: publish on modrinth
     reg("betterosc-gist", "https://gist.github.com/Minheur2000/d8b898381a478af6d9c97aeafd39b21f#file-betterosc-md");
+
+    // manhunthelper
+    reg("manhunthelper-curseforge", "https://www.curseforge.com/minecraft/mc-mods/compass-manhunt-helper");
+    reg("manhunt-modrinth", "https://modrinth.com/mod/compass-manhunt-helper");
+    // todo: mk gist
 });
