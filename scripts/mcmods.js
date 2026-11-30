@@ -25,6 +25,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // manhunthelper
     reg("manhunthelper-curseforge", "https://www.curseforge.com/minecraft/mc-mods/compass-manhunt-helper");
-    reg("manhunt-modrinth", "https://modrinth.com/mod/compass-manhunt-helper");
-    // todo: mk gist
+    reg("manhunthelper-modrinth", "https://modrinth.com/mod/compass-manhunt-helper");
+    reg("manhunthelper-gist", "https://gist.github.com/Minheur2000/d8b898381a478af6d9c97aeafd39b21f#file-manhunt-helper-md");
 });
