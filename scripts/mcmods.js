@@ -8,6 +8,11 @@ function reg(id, link) {
 
 document.addEventListener('DOMContentLoaded', () => {
 
+    // dc
+    document.querySelectorAll(".dc-btn")
+        .forEach(btn => btn.addEventListener("click", () =>
+            openLink("https://discord.gg/Hvr5Pa22NW")))
+
     // ItemTanks
     reg("itemtanks-curseforge", "https://www.curseforge.com/minecraft/mc-mods/itemtanks");
     reg("itemtanks-modrinth", "https://modrinth.com/mod/itemtanks");
