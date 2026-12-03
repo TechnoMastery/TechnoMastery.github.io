@@ -59,6 +59,10 @@ a:has(.buttons) {
     --button-color: #116a7b;
 }
 
+.button-light-blue {
+    --button-color: #006bad;
+}
+
 .button-purple {
     --button-color: #7654b8;
 }
